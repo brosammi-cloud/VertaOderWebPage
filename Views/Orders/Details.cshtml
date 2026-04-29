@@ -1,0 +1,29 @@
+﻿@model VertaOderWebPage.Models.OrderModel
+
+@{
+    ViewData["Title"] = "Просмотр заказа";
+}
+
+<h2>Просмотр заказа</h2>
+
+<div class="card p-3">
+
+    <p><strong>Номер заказа:</strong> @Model.OrderNumber</p>
+
+    <p><strong>Город отправителя:</strong> @Model.SenderCity</p>
+
+    <p><strong>Адрес отправителя:</strong> @Model.SenderAddress</p>
+
+    <p><strong>Город получателя:</strong> @Model.ReceiverCity</p>
+
+    <p><strong>Адрес получателя:</strong> @Model.ReceiverAddress</p>
+
+    <p><strong>Вес груза:</strong> @Model.Weight кг</p>
+
+    <p><strong>Дата забора:</strong> @Model.PickupDate.ToShortDateString()</p>
+
+</div>
+
+<br />
+
+<a asp-action="Index" class="btn btn-secondary">Назад к списку</a>

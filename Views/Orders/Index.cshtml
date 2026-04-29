@@ -1,0 +1,41 @@
+﻿@model IEnumerable<VertaOderWebPage.Models.OrderModel>
+
+@{
+    ViewData["Title"] = "Список заказов";
+}
+
+<h2>Список заказов</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Создать заказ</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Номер заказа</th>
+            <th>Отправитель</th>
+            <th>Получатель</th>
+            <th>Вес</th>
+            <th>Дата забора</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.OrderNumber</td>
+                <td>@item.SenderCity, @item.SenderAddress</td>
+                <td>@item.ReceiverCity, @item.ReceiverAddress</td>
+                <td>@item.Weight кг</td>
+                <td>@item.PickupDate.ToShortDateString()</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-secondary">
+                        Открыть
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
